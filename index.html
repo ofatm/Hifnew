@@ -491,7 +491,7 @@
 
   .daily-editor {
     width: 100%;
-    min-height: 165px;
+    min-height: 155px;
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -499,6 +499,14 @@
     font-size: 14px;
     line-height: 1.7;
     margin-bottom: 10px;
+  }
+
+  .daily-crew-panel {
+    background: #fffaf5;
+    border: 1px solid #fed7aa;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
   }
 
   .overall-banner {
@@ -685,7 +693,7 @@
   }
 
   @media print {
-    .actions-row, .hub-grid, .sub-tabs, .quick-bar, .manage-bar, .mini-btn, .card-actions, .badges-row, .daily-editor-wrap, .ops-form, #workspaceBox { display: none !important; }
+    .actions-row, .hub-grid, .sub-tabs, .quick-bar, .manage-bar, .mini-btn, .card-actions, .badges-row, .daily-editor-wrap, .daily-crew-panel, .ops-form, #workspaceBox { display: none !important; }
     body.print-whole-site .full-site-print-sheet { display: block !important; }
     body:not(.print-whole-site) #workspaceBox { display: block !important; }
     .table-wrap { display: block !important; }
@@ -1090,7 +1098,7 @@ async function pullFromCloud(manual = false) {
     return;
   }
   try {
-    const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
+    const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
     const json = await res.json();
     if (json && json.ok && json.data) {
       db = normalizeState(json.data);
@@ -1346,7 +1354,7 @@ function renderHub() {
       id: "daily",
       title: "التقرير اليومي وخطة الغد",
       pct: overallPct,
-      desc: "التقرير اليومي + خطة الغد التنبؤية الذكية"
+      desc: "التقرير اليومي + الفورمان والعمال + خطة الغد"
     },
     {
       id: "power_cat",
@@ -1464,7 +1472,7 @@ function addNewItemToSection(secKey) {
   const inp = document.getElementById(`newItemName_${secKey}`);
   const name = inp ? inp.value.trim() : "";
   if (!name) {
-    showToast("اكتب اسم الجوينت أو المنهل أو السكشن أولاً", false);
+    showToast("اكتب اسم الجوينت أو المنهل أو السكشن الجديد أولاً", false);
     return;
   }
   if (db.items[secKey][name]) {
@@ -1720,6 +1728,14 @@ function buildSectionHTML(secKey) {
   `;
 }
 
+function generateCrewsSummaryLines() {
+  if (!db.ops.crews || !db.ops.crews.length) return [];
+  return db.ops.crews.map(c => {
+    const wNames = (c.workersList || []).map(w => w.role ? `${w.name} (${w.role})` : w.name).join("، ");
+    return `- الفورمان: ${c.foreman}${c.specialty ? ` [${c.specialty}]` : ""} | العمال (${(c.workersList || []).length}): ${wNames || "لم يضافوا بعد"}`;
+  });
+}
+
 function generateAutoDailyLines(dateStr) {
   const lines = [];
   Object.entries(sectionsMeta).forEach(([secKey, meta]) => {
@@ -1735,6 +1751,12 @@ function generateAutoDailyLines(dateStr) {
       });
     });
   });
+
+  const crewLines = generateCrewsSummaryLines();
+  if (crewLines.length) {
+    lines.push("", "👷 الفورمان والعمال:", ...crewLines);
+  }
+
   return lines.length ? lines.join("\n") : "- لا توجد بنود مسجلة في هذا التاريخ بعد";
 }
 
@@ -1806,6 +1828,113 @@ function refreshTomorrowPredictive() {
   renderWorkspace();
 }
 
+function buildDailyCrewsBox(canEdit) {
+  const foremanForm = canEdit ? `
+    <div class="ops-form" style="margin-bottom:10px;background:#ffffff;">
+      <input type="text" id="dailyForemanName" placeholder="اسم الفورمان الجديد">
+      <input type="text" id="dailyForemanSpec" placeholder="التخصص (مدني / كهرباء / فايبر...)">
+      <button class="btn btn-orange" onclick="addCrewFromDaily()">+ إضافة فورمان</button>
+    </div>
+  ` : "";
+
+  const foremanOptions = (db.ops.crews || []).map(c =>
+    `<option value="${c.id}">${c.foreman}${c.specialty ? ` (${c.specialty})` : ""}</option>`
+  ).join("");
+
+  const workerForm = canEdit && db.ops.crews.length ? `
+    <div class="ops-form" style="margin-bottom:12px;background:#ffffff;">
+      <select id="dailyTargetCrewSelect">${foremanOptions}</select>
+      <input type="text" id="dailyWorkerName" placeholder="اسم العامل الجديد">
+      <input type="text" id="dailyWorkerRole" placeholder="المهنة / الدور (اختياري)">
+      <button class="btn btn-blue" onclick="addWorkerFromDaily()">+ إضافة عامل للفورمان</button>
+    </div>
+  ` : "";
+
+  const crewsCards = (db.ops.crews || []).length ? (db.ops.crews || []).map(c => {
+    const wItems = (c.workersList || []).length
+      ? c.workersList.map((w, idx) => `
+        <div class="sub-item-row">
+          <span><strong>${idx + 1}. ${w.name}</strong> ${w.role ? `(${w.role})` : ""}</span>
+          ${canEdit ? `
+            <span style="display:flex;gap:4px;">
+              <button class="mini-btn" onclick="editSingleWorker(${c.id}, ${w.id})">تعديل</button>
+              <button class="mini-btn mini-del" onclick="deleteSingleWorker(${c.id}, ${w.id})">حذف</button>
+            </span>
+          ` : ""}
+        </div>
+      `).join("")
+      : `<div style="font-size:12px;color:#64748b;">لا يوجد عمال مسجلون تحت هذا الفورمان.</div>`;
+
+    return `
+      <div class="ops-card" style="background:#ffffff;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong>الفورمان: ${c.foreman} (${(c.workersList || []).length} عمال)</strong>
+          <span style="font-size:12px;color:#475569;">${c.specialty || "عام"}</span>
+        </div>
+        ${wItems}
+        ${canEdit ? `
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button class="mini-btn" onclick="editCrew(${c.id})">تعديل الفورمان</button>
+            <button class="mini-btn mini-del" onclick="deleteCrew(${c.id})">حذف الفورمان</button>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("") : `<div style="font-size:13px;color:#475569;">لم تتم إضافة أي فورمان أو عمال بعد.</div>`;
+
+  return `
+    <div class="daily-crew-panel">
+      <h3 style="margin-top:0;">👷 إدارة الفورمان والعمال في التقرير اليومي</h3>
+      ${foremanForm}
+      ${workerForm}
+      <div class="ops-grid" style="margin-top:8px;">${crewsCards}</div>
+    </div>
+  `;
+}
+
+function addCrewFromDaily() {
+  if (!isAuthorizedEditor()) return;
+  const nameInp = document.getElementById("dailyForemanName");
+  const specInp = document.getElementById("dailyForemanSpec");
+  const foreman = nameInp ? nameInp.value.trim() : "";
+  const specialty = specInp ? specInp.value.trim() : "";
+  if (!foreman) {
+    showToast("أدخل اسم الفورمان أولاً", false);
+    return;
+  }
+  db.ops.crews.push({
+    id: Date.now(),
+    foreman,
+    specialty,
+    workersList: [],
+    date: selectedReportDate
+  });
+  saveDB(selectedReportDate, `تمت إضافة الفورمان (${foreman}) إلى التقرير اليومي`);
+  renderWorkspace();
+}
+
+function addWorkerFromDaily() {
+  if (!isAuthorizedEditor()) return;
+  const sel = document.getElementById("dailyTargetCrewSelect");
+  const nameInp = document.getElementById("dailyWorkerName");
+  const roleInp = document.getElementById("dailyWorkerRole");
+  const crewId = sel ? Number(sel.value) : 0;
+  const wName = nameInp ? nameInp.value.trim() : "";
+  const wRole = roleInp ? roleInp.value.trim() : "";
+  const crew = (db.ops.crews || []).find(c => c.id === crewId);
+  if (!crew) {
+    showToast("اختر الفورمان أولاً", false);
+    return;
+  }
+  if (!wName) {
+    showToast("أدخل اسم العامل أولاً", false);
+    return;
+  }
+  crew.workersList.push({ id: Date.now(), name: wName, role: wRole });
+  saveDB(selectedReportDate, `تمت إضافة العامل (${wName}) تحت الفورمان (${crew.foreman})`);
+  renderWorkspace();
+}
+
 function buildDailyHTML() {
   if (!dailyUnlocked) {
     return `
@@ -1864,6 +1993,8 @@ function buildDailyHTML() {
       </div>
       <button class="mini-btn" onclick="dailyUnlocked=false; renderWorkspace();">إخفاء الداتا</button>
     </div>
+
+    ${buildDailyCrewsBox(canEdit)}
 
     <h3>📋 التقرير اليومي (${selectedReportDate}) — إعداد ${authorName}</h3>
     <div class="daily-text-box">${currentDaily}</div>
