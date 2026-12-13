@@ -859,10 +859,7 @@ const defaultSteps = {
     "أعمال سحب الكابلات"
   ],
   fiber_trench: [
-    "قص الترنش", "الحفر", "تسليم القاع", "دك القاع",
-    "رمل فرش", "سحب الكابلات", "سحب الفايبر", "طبقة الحماية الثانية / الرمل 20 سم",
-    "بلاط الحماية", "الردم - الطبقة الأولى", "الردم - الطبقة الثانية", "الردم - الطبقة الثالثة",
-    "رش MC1", "أعمال أسفلت طبقة أولى", "أعمال كشط", "أعمال أسفلت طبقة ثانية"
+    "سحب الفايبر"
   ],
   manholes: [
     "القص", "الحفر", "تسليم القاع", "دك القاع",
@@ -929,7 +926,11 @@ const sectionsMeta = {
   },
   joints: { title: "الجوينتات", steps: defaultSteps.joints },
   linkboxes: { title: "اللينك بوكسات", steps: defaultSteps.linkboxes },
-  fiber_trench: { title: "ترنش الفايبر (من → إلى)", steps: defaultSteps.fiber_trench },
+  fiber_trench: {
+    title: "ترنش الفايبر (من → إلى)",
+    note: "مقتصر على بند سحب الفايبر فقط.",
+    steps: defaultSteps.fiber_trench
+  },
   manholes: { title: "المناهل / الهاندول", steps: defaultSteps.manholes },
   cdb: { title: "قواعد CDB", steps: defaultSteps.cdb }
 };
@@ -1366,7 +1367,7 @@ function renderHub() {
       id: "fiber_cat",
       title: "كابلات الفايبر",
       pct: fiberPct,
-      desc: "ترنش الفايبر • المناهل / الهاندول"
+      desc: "ترنش الفايبر (سحب الفايبر) • المناهل / الهاندول"
     },
     {
       id: "cdb_cat",
@@ -2534,7 +2535,7 @@ function renderWholeSiteSheet() {
     ${buildTrack("سحب كابلات الباور (أعمال كهرباء: 15B→16B.. & 16A→25A)", "power_elec")}
     ${buildTrack("الجوينتات (16B → 26B)", "joints")}
     ${buildTrack("اللينك بوكسات (16B → 26B)", "linkboxes")}
-    ${buildTrack("ترنش الفايبر (من → إلى)", "fiber_trench")}
+    ${buildTrack("ترنش الفايبر (سحب الفايبر)", "fiber_trench")}
     ${buildTrack("المناهل / الهاندول", "manholes")}
     ${buildTrack("قواعد CDB المحددة", "cdb")}
 
@@ -2616,7 +2617,7 @@ function renderWorkspace() {
     `;
     const body = sub === "seq"
       ? `<div class="legend"><span><i class="dot c-pending"></i> لم يبدأ</span><span><i class="dot c-progress"></i> جاري العمل</span><span><i class="dot c-lab"></i> بانتظار التسليم للمختبر</span><span><i class="dot c-complete"></i> مكتمل</span></div>` +
-        buildTrack("ترنش الفايبر (من → إلى)", "fiber_trench") +
+        buildTrack("ترنش الفايبر (سحب الفايبر)", "fiber_trench") +
         buildTrack("المناهل / الهاندول", "manholes")
       : buildSectionHTML(sub);
 
