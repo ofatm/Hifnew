@@ -46,59 +46,18 @@
     position: relative;
   }
 
-  .brand-area {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .brand-logo-img {
-    width: 60px;
-    height: 60px;
-    object-fit: contain;
-    border-radius: 8px;
-  }
-
-  .brand-title h1 {
-    margin: 0;
-    font-size: 20px;
-    color: var(--ink);
-  }
-
-  .brand-title p {
-    margin: 3px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 600;
-  }
-
-  .badges-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 6px;
-  }
-
-  .mode-badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
+  .brand-area { display: flex; align-items: center; gap: 12px; }
+  .brand-logo-img { width: 60px; height: 60px; object-fit: contain; border-radius: 8px; }
+  .brand-title h1 { margin: 0; font-size: 20px; color: var(--ink); }
+  .brand-title p { margin: 3px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .badges-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .mode-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
   .mode-view { background: #e2e8f0; color: #334155; }
   .mode-edit { background: #d1fae5; color: #065f46; }
   .sync-on { background: #dbeafe; color: #1e40af; }
   .sync-off { background: #fef3c7; color: #92400e; }
 
-  .actions-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
+  .actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .btn {
     border: none;
     border-radius: 8px;
@@ -109,7 +68,6 @@
     color: #fff;
     transition: transform 0.12s ease, opacity 0.15s ease;
   }
-
   .btn:active { transform: scale(0.97); }
   .btn-green { background: var(--green); }
   .btn-blue { background: var(--blue); }
@@ -119,7 +77,6 @@
   .btn-purple { background: var(--purple); }
 
   .dots-wrap { position: relative; }
-
   .dots-btn {
     background: #0f172a;
     color: #fff;
@@ -161,7 +118,6 @@
     cursor: pointer;
     display: block;
   }
-
   .dots-menu button:hover { background: #f8fafc; color: var(--blue); }
   .dots-menu button.dev-menu-btn { background: #f5f3ff; color: #5b21b6; }
   .dots-menu button.dev-menu-btn:hover { background: #ede9fe; }
@@ -179,7 +135,6 @@
     z-index: 2000;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
   }
-
   .toast-ok { background: #059669; }
   .toast-fail { background: #dc2626; }
 
@@ -199,56 +154,18 @@
     transition: all 0.2s ease;
     text-align: right;
   }
-
-  .hub-card:hover {
-    border-color: var(--blue);
-    transform: translateY(-2px);
-  }
-
+  .hub-card:hover { border-color: var(--blue); transform: translateY(-2px); }
   .hub-card.active {
     border-color: var(--sacc-orange);
     background: #fffaf5;
     box-shadow: 0 4px 12px rgba(230, 126, 34, 0.14);
   }
-
-  .hub-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-  }
-
-  .hub-title {
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--ink);
-  }
-
-  .hub-pct {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--sacc-orange);
-  }
-
-  .hub-desc {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-
-  .progress-bar {
-    width: 100%;
-    height: 8px;
-    background: #e2e8f0;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: var(--sacc-green);
-    transition: width 0.3s ease;
-  }
+  .hub-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .hub-title { font-size: 17px; font-weight: 800; color: var(--ink); }
+  .hub-pct { font-size: 18px; font-weight: 800; color: var(--sacc-orange); }
+  .hub-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--sacc-green); transition: width 0.3s ease; }
 
   .box {
     background: var(--card);
@@ -257,7 +174,6 @@
     padding: 16px;
     margin-bottom: 18px;
   }
-
   .box h2, .box h3 { margin-top: 0; }
 
   .scope-note {
@@ -279,7 +195,6 @@
     border-bottom: 1px solid var(--border);
     padding-bottom: 12px;
   }
-
   .sub-btn {
     padding: 8px 14px;
     border-radius: 8px;
@@ -290,12 +205,7 @@
     font-weight: 700;
     cursor: pointer;
   }
-
-  .sub-btn.active {
-    background: var(--blue);
-    color: #fff;
-    border-color: var(--blue);
-  }
+  .sub-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
   .legend {
     display: flex;
@@ -305,7 +215,6 @@
     font-size: 13px;
     font-weight: 700;
   }
-
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
 
@@ -314,111 +223,47 @@
   .c-lab { background: #dbeafe; color: #1e40af; }
   .c-complete { background: #d1fae5; color: #065f46; }
 
-  /* المسار المتوازي (خط A وخط B وبينهما خط متقطع) */
+  /* حاوية المخطط المتوازي والدليل أسفله */
   .parallel-corridor-wrap {
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 14px;
-    background: #f8fafc;
+    background: #ffffff;
     margin-bottom: 16px;
-    overflow-x: auto;
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
   .parallel-corridor-title {
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 800;
     margin-bottom: 10px;
     color: var(--ink);
   }
-
-  .parallel-grid {
-    display: flex;
-    align-items: stretch;
-    gap: 10px;
-    min-width: max-content;
-  }
-
-  .corridor-stage {
-    width: 176px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-
-  .rail-badge {
-    font-size: 11px;
-    font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: #e2e8f0;
-    color: #0f172a;
-  }
-
-  .corridor-node {
-    width: 100%;
-    border: 2px solid var(--border);
-    border-radius: 10px;
-    padding: 8px;
-    text-align: center;
-    font-size: 11.5px;
-    font-weight: 700;
-    background: #fff;
-  }
-
-  .node-head {
-    font-size: 12.5px;
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-
-  .node-line {
-    font-size: 10.5px;
-    padding: 2px 5px;
-    border-radius: 5px;
-    margin-top: 3px;
-    background: rgba(255, 255, 255, 0.72);
-    color: #0f172a;
-  }
-
-  .dashed-bridge {
-    width: 0;
-    height: 22px;
-    border-left: 2.5px dashed #475569;
-    position: relative;
-  }
-
-  .dashed-bridge::after {
-    content: "⇅";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: #f8fafc;
-    color: #334155;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 0 3px;
-  }
-
-  .seq-block {
-    margin-bottom: 14px;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-  .seq-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #1e293b; }
-
-  .seq-track {
-    display: flex;
-    align-items: center;
+  .parallel-svg-scroll {
     overflow-x: auto;
-    padding: 6px 2px;
+    padding-bottom: 6px;
+  }
+  .parallel-legend-below {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .parallel-legend-below span {
+    display: inline-flex;
+    align-items: center;
     gap: 6px;
   }
 
+  .seq-block { margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
+  .seq-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #1e293b; }
+  .seq-track { display: flex; align-items: center; overflow-x: auto; padding: 6px 2px; gap: 6px; }
   .seq-node {
     min-width: 130px;
     border: 2px solid var(--border);
@@ -429,13 +274,7 @@
     font-weight: 700;
     flex-shrink: 0;
   }
-
-  .seq-arrow {
-    font-size: 16px;
-    font-weight: 700;
-    color: #475569;
-    flex-shrink: 0;
-  }
+  .seq-arrow { font-size: 16px; font-weight: 700; color: #475569; flex-shrink: 0; }
 
   .quick-bar {
     display: grid;
@@ -447,15 +286,7 @@
     border-radius: 10px;
     margin-bottom: 14px;
   }
-
-  .quick-bar label {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-
+  .quick-bar label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
   .quick-bar select, .quick-bar input, .quick-bar button {
     width: 100%;
     padding: 8px 10px;
@@ -479,7 +310,6 @@
   }
 
   .table-wrap { overflow-x: auto; display: none; }
-
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: center; white-space: nowrap; }
   th { background: #f1f5f9; font-weight: 700; }
@@ -489,7 +319,6 @@
   .editable { cursor: pointer; }
 
   .cards-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
-
   .item-card {
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -498,20 +327,9 @@
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
-  .card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-    flex-wrap: wrap;
-  }
-
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
   .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-
   .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-
   .mini-btn {
     border: 1px solid var(--border);
     background: #f8fafc;
@@ -522,16 +340,11 @@
     font-weight: 700;
     cursor: pointer;
   }
-
   .mini-save { background: var(--green); color: #fff; border-color: var(--green); }
   .mini-del { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
 
   .steps-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
-
-  @media (min-width: 540px) {
-    .steps-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
+  @media (min-width: 540px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
   .step-pill {
     border: 1px solid var(--border);
     border-radius: 7px;
@@ -556,13 +369,7 @@
     padding: 12px;
     margin-bottom: 14px;
   }
-
-  .daily-meta input[type="date"] {
-    padding: 7px 10px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    font-weight: 700;
-  }
+  .daily-meta input[type="date"] { padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px; font-weight: 700; }
 
   .daily-text-box {
     background: #f8fafc;
@@ -632,55 +439,15 @@
     padding: 16px;
     margin-bottom: 16px;
   }
-
-  .dev-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 14px;
-  }
-
-  .dev-card {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-  }
-
-  .dev-card h3 {
-    margin-top: 0;
-    font-size: 15.5px;
-    color: #1e293b;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 8px;
-  }
-
+  .dev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .dev-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .dev-card h3 { margin-top: 0; font-size: 15.5px; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
   .dev-field { margin-bottom: 10px; }
   .dev-field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-  .dev-field input, .dev-field select {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 600;
-  }
+  .dev-field input, .dev-field select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 13px; font-weight: 600; }
 
-  .ops-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 12px;
-    margin-top: 12px;
-  }
-
-  .ops-card {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-    background: #f8fafc;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
+  .ops-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
+  .ops-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #f8fafc; break-inside: avoid; page-break-inside: avoid; }
   .ops-form {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -691,15 +458,7 @@
     border-radius: 10px;
     margin-bottom: 14px;
   }
-
-  .ops-form input, .ops-form select {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 600;
-  }
+  .ops-form input, .ops-form select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 13px; font-weight: 600; }
 
   .sub-item-row {
     display: flex;
@@ -714,44 +473,12 @@
     font-size: 13px;
   }
 
-  .print-sheet {
-    display: none;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .print-section-block {
-    break-inside: avoid;
-    page-break-inside: avoid;
-    margin-bottom: 18px;
-  }
-
-  .chart-row {
-    margin-bottom: 12px;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .chart-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .chart-track {
-    width: 100%;
-    height: 14px;
-    background: #e2e8f0;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .chart-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--sacc-orange), var(--sacc-green));
-  }
+  .print-sheet { display: none; break-inside: avoid; page-break-inside: avoid; }
+  .print-section-block { break-inside: avoid; page-break-inside: avoid; margin-bottom: 18px; }
+  .chart-row { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+  .chart-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .chart-track { width: 100%; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .chart-fill { height: 100%; background: linear-gradient(90deg, var(--sacc-orange), var(--sacc-green)); }
 
   .hidden { display: none !important; }
 
@@ -765,28 +492,11 @@
     padding: 16px;
     z-index: 999;
   }
-
-  .modal-card {
-    background: #fff;
-    border-radius: 14px;
-    padding: 20px;
-    width: 100%;
-    max-width: 480px;
-    border: 1px solid var(--border);
-  }
-
+  .modal-card { background: #fff; border-radius: 14px; padding: 20px; width: 100%; max-width: 480px; border: 1px solid var(--border); }
   .modal-card h3 { margin-top: 0; }
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-  .field input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 15px;
-    direction: ltr;
-  }
-
+  .field input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; direction: ltr; }
   .export-textarea {
     width: 100%;
     height: 170px;
@@ -798,13 +508,7 @@
     direction: ltr;
     margin-bottom: 10px;
   }
-
-  .auth-err {
-    color: #dc2626;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
+  .auth-err { color: #dc2626; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
 
   @media (min-width: 900px) {
     .table-wrap { display: block; }
@@ -817,8 +521,8 @@
     body.print-whole-site #wholeSiteSheet { display: block !important; }
     body.print-daily-only #dailyOnlySheet { display: block !important; }
     body:not(.print-whole-site):not(.print-daily-only) #workspaceBox { display: block !important; }
-    .parallel-corridor-wrap, .seq-track { overflow: visible !important; flex-wrap: wrap !important; }
-    .corridor-stage { width: 155px; margin-bottom: 8px; }
+    .parallel-svg-scroll, .seq-track { overflow: visible !important; }
+    .parallel-svg-scroll svg { max-width: 100% !important; height: auto !important; }
     .table-wrap { display: block !important; overflow: visible !important; }
     .cards-list { display: none !important; }
     table { font-size: 10.5px; }
@@ -1728,99 +1432,107 @@ function applyQuick(secKey) {
   renderAll();
 }
 
-function summarizeItemStatus(arr) {
-  if (!arr || !arr.length) return { st: "pending", pct: 0 };
-  const st = itemOverall(arr);
-  const pct = Math.round((arr.filter(x => x.status === "complete").length / arr.length) * 100);
-  return { st, pct };
-}
+/* مخطط SVG لخطين متوازيين (A و B) مع ألوان وأنماط خطوط + الدليل أسفل الرسم */
+function getLineStyleForSegment(fromPt, toPt) {
+  const pair1 = `من ${fromPt} إلى ${toPt}`;
+  const pair2 = `من ${toPt} إلى ${fromPt}`;
+  const elecArr = db?.items?.power_elec?.[pair1] || db?.items?.power_elec?.[pair2];
+  const civilArr = db?.items?.power_civil?.[pair1] || db?.items?.power_civil?.[pair2];
 
-function findMatchingElecStatus(labelA, labelB) {
-  const elecMap = db.items.power_elec || {};
-  const candidates = [
-    `من ${labelA} إلى ${labelB}`,
-    `من ${labelB} إلى ${labelA}`
-  ];
-  for (const key of candidates) {
-    if (elecMap[key]) {
-      return summarizeItemStatus(elecMap[key]);
-    }
+  const layer3Idx = sectionsMeta?.power_civil?.steps?.indexOf("الردم - الطبقة الثالثة") ?? -1;
+  if (layer3Idx >= 0 && civilArr?.[layer3Idx]?.status && civilArr[layer3Idx].status !== "pending") {
+    return { stroke: "#dc2626", dash: "7,4", label: "أعمال طبقة ثالثة" };
   }
-  return null;
-}
-
-function findMatchingCivilStatus(labelA, labelB) {
-  const civilMap = db.items.power_civil || {};
-  const candidates = [
-    `من ${labelA} إلى ${labelB}`,
-    `من ${labelB} إلى ${labelA}`
-  ];
-  for (const key of candidates) {
-    if (civilMap[key]) {
-      return summarizeItemStatus(civilMap[key]);
-    }
+  if (elecArr?.[0]?.status === "complete") {
+    return { stroke: "#059669", dash: "", label: "سحب كابلات مكتمل" };
   }
-  return null;
+  if (elecArr?.[0]?.status === "progress") {
+    return { stroke: "#d97706", dash: "", label: "جاري سحب الكابلات" };
+  }
+  if (civilArr?.some(x => x.status === "lab")) {
+    return { stroke: "#0284c7", dash: "2,4", label: "بانتظار المختبر" };
+  }
+  if (civilArr?.some(x => x.status === "complete" || x.status === "progress")) {
+    return { stroke: "#7c3aed", dash: "5,3", label: "أعمال مدنية جارية" };
+  }
+  return { stroke: "#64748b", dash: "4,4", label: "لم يبدأ" };
 }
 
-/* خطان متوازيان (مسار A ومسار B) وبينهما خط متقطع يوضح السحب الكهربائي والأعمال المدنية */
 function buildParallelCorridorHTML(customTitle) {
-  const jointsList = getSectionItemsList("joints");
-  const points = jointsList.map(j => j.replace(/^J-/, "").trim()).filter(Boolean);
+  const pts = (getSectionItemsList("joints") || []).map(j => j.replace(/^J-/, "").trim()).filter(Boolean);
+  const railA = pts.filter(p => p.endsWith("A"));
+  const railB = pts.filter(p => p.endsWith("B"));
+  const count = Math.max(railA.length, railB.length);
+  if (!count) return "";
 
-  const pairs = [];
-  for (let i = 0; i < points.length - 1; i += 2) {
-    pairs.push({
-      first: points[i],
-      second: points[i + 1] || null
-    });
+  const colGap = 112;
+  const startX = 65;
+  const yA = 50;
+  const yB = 135;
+  const width = Math.max(460, startX * 2 + (count - 1) * colGap);
+
+  let linesSvg = "";
+  for (let i = 0; i < count - 1; i++) {
+    if (railA[i] && railA[i + 1]) {
+      const stA = getLineStyleForSegment(railA[i], railA[i + 1]);
+      const x1 = startX + i * colGap;
+      const x2 = startX + (i + 1) * colGap;
+      linesSvg += `
+        <line x1="${x1}" y1="${yA}" x2="${x2}" y2="${yA}" stroke="${stA.stroke}" stroke-width="3.5" ${stA.dash ? `stroke-dasharray="${stA.dash}"` : ""}/>
+        <text x="${(x1 + x2) / 2}" y="${yA - 24}" text-anchor="middle" font-size="10" font-weight="bold" fill="${stA.stroke}">${stA.label}</text>
+      `;
+    }
+    if (railB[i] && railB[i + 1]) {
+      const stB = getLineStyleForSegment(railB[i], railB[i + 1]);
+      const x1 = startX + i * colGap;
+      const x2 = startX + (i + 1) * colGap;
+      linesSvg += `
+        <line x1="${x1}" y1="${yB}" x2="${x2}" y2="${yB}" stroke="${stB.stroke}" stroke-width="3.5" ${stB.dash ? `stroke-dasharray="${stB.dash}"` : ""}/>
+        <text x="${(x1 + x2) / 2}" y="${yB + 36}" text-anchor="middle" font-size="10" font-weight="bold" fill="${stB.stroke}">${stB.label}</text>
+      `;
+    }
   }
 
-  const stagesHtml = pairs.map((p, idx) => {
-    const firstIsA = p.first.endsWith("A");
-    const nodeA = firstIsA ? p.first : p.second;
-    const nodeB = firstIsA ? p.second : p.first;
+  let nodesSvg = "";
+  for (let i = 0; i < count; i++) {
+    const x = startX + i * colGap;
+    if (railA[i]) {
+      nodesSvg += `
+        <circle cx="${x}" cy="${yA}" r="5.5" fill="#0f172a"/>
+        <text x="${x}" y="${yA - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${railA[i]}</text>
+      `;
+    }
+    if (railB[i]) {
+      nodesSvg += `
+        <circle cx="${x}" cy="${yB}" r="5.5" fill="#0f172a"/>
+        <text x="${x}" y="${yB + 20}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${railB[i]}</text>
+      `;
+    }
+  }
 
-    const jointA = nodeA ? summarizeItemStatus(db.items.joints[`J-${nodeA}`]) : null;
-    const jointB = nodeB ? summarizeItemStatus(db.items.joints[`J-${nodeB}`]) : null;
-
-    const elecInfo = (nodeA && nodeB) ? findMatchingElecStatus(nodeA, nodeB) : null;
-    const civilInfo = (nodeA && nodeB) ? findMatchingCivilStatus(nodeA, nodeB) : null;
-
-    const cardA = nodeA ? `
-      <div class="corridor-node c-${jointA ? jointA.st : "pending"}">
-        <div class="node-head">مسار A — ${nodeA}</div>
-        <div class="node-line">جوينت: ${statusAr[jointA.st]} (${jointA.pct}%)</div>
-        ${elecInfo ? `<div class="node-line">سحب كهرباء: ${statusAr[elecInfo.st]} (${elecInfo.pct}%)</div>` : ""}
-      </div>
-    ` : `<div class="corridor-node c-pending"><div class="node-head">مسار A — غير متاح</div></div>`;
-
-    const cardB = nodeB ? `
-      <div class="corridor-node c-${jointB ? jointB.st : "pending"}">
-        <div class="node-head">مسار B — ${nodeB}</div>
-        <div class="node-line">جوينت: ${statusAr[jointB.st]} (${jointB.pct}%)</div>
-        ${civilInfo ? `<div class="node-line">أعمال مدنية: ${statusAr[civilInfo.st]} (${civilInfo.pct}%)</div>` : ""}
-      </div>
-    ` : `<div class="corridor-node c-pending"><div class="node-head">مسار B — نهاية المسار</div></div>`;
-
-    const arrowNext = idx < pairs.length - 1 ? `<div class="seq-arrow" style="align-self:center;">←</div>` : "";
-
-    return `
-      <div class="corridor-stage">
-        <span class="rail-badge">خط A</span>
-        ${cardA}
-        <div class="dashed-bridge" title="ربط متوازي بين خط A وخط B"></div>
-        ${cardB}
-        <span class="rail-badge">خط B</span>
-      </div>
-      ${arrowNext}
-    `;
-  }).join("");
+  const legendBelow = `
+    <div class="parallel-legend-below">
+      <span><svg width="28" height="10"><line x1="0" y1="5" x2="28" y2="5" stroke="#059669" stroke-width="3.5"/></svg> سحب كابلات مكتمل (خط متصل أخضر)</span>
+      <span><svg width="28" height="10"><line x1="0" y1="5" x2="28" y2="5" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="7,4"/></svg> أعمال طبقة ثالثة (خط متقطع أحمر)</span>
+      <span><svg width="28" height="10"><line x1="0" y1="5" x2="28" y2="5" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="2,4"/></svg> بانتظار المختبر (خط منقط أزرق)</span>
+      <span><svg width="28" height="10"><line x1="0" y1="5" x2="28" y2="5" stroke="#d97706" stroke-width="3.5"/></svg> جاري سحب الكابلات</span>
+      <span><svg width="28" height="10"><line x1="0" y1="5" x2="28" y2="5" stroke="#7c3aed" stroke-width="3.5" stroke-dasharray="5,3"/></svg> أعمال مدنية جارية</span>
+      <span><svg width="28" height="10"><line x1="0" y1="5" x2="28" y2="5" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4,4"/></svg> لم يبدأ</span>
+    </div>
+  `;
 
   return `
     <div class="parallel-corridor-wrap">
-      <div class="parallel-corridor-title">${customTitle || "المسار المتوازي (خط A وخط B مع خط متقطع بينهما — سحب كهرباء وأعمال مدنية)"}</div>
-      <div class="parallel-grid">${stagesHtml}</div>
+      <div class="parallel-corridor-title">${customTitle || "المسار المتوازي (خط A وخط B)"}</div>
+      <div class="parallel-svg-scroll">
+        <svg width="${width}" height="185" viewBox="0 0 ${width} 185" xmlns="http://www.w3.org/2000/svg">
+          <text x="16" y="${yA + 4}" font-size="13" font-weight="800" fill="#1e293b">خط A</text>
+          <text x="16" y="${yB + 4}" font-size="13" font-weight="800" fill="#1e293b">خط B</text>
+          ${linesSvg}
+          ${nodesSvg}
+        </svg>
+      </div>
+      ${legendBelow}
     </div>
   `;
 }
@@ -2229,13 +1941,7 @@ function buildDailyHTML() {
     <h3>🔮 خطة الغد المقترحة (بناءً على البنود قيد المراجعة والجاري تنفيذها)</h3>
     <div class="tomorrow-box">${currentTomorrow}</div>
 
-    <div class="legend">
-      <span><i class="dot c-pending"></i> لم يبدأ</span>
-      <span><i class="dot c-progress"></i> جاري العمل</span>
-      <span><i class="dot c-lab"></i> بانتظار التسليم للمختبر</span>
-      <span><i class="dot c-complete"></i> مكتمل</span>
-    </div>
-    ${buildParallelCorridorHTML("الخط المتوازي (مسار A ومسار B مع خط متقطع بينهما — سحب الكهرباء والأعمال المدنية)")}
+    ${buildParallelCorridorHTML("الخط المتوازي (مسار A ومسار B — سحب الكابلات والأعمال المدنية)")}
 
     ${editorBlock}
   `;
@@ -2762,13 +2468,7 @@ function renderDailyByDateSheet() {
     ${crewBlock}
 
     <div class="print-section-block">
-      <div class="legend">
-        <span><i class="dot c-pending"></i> لم يبدأ</span>
-        <span><i class="dot c-progress"></i> جاري العمل</span>
-        <span><i class="dot c-lab"></i> بانتظار التسليم للمختبر</span>
-        <span><i class="dot c-complete"></i> مكتمل</span>
-      </div>
-      ${buildParallelCorridorHTML("الخط المتوازي (مسار A ومسار B مع خط متقطع بينهما — سحب الكهرباء والأعمال المدنية)")}
+      ${buildParallelCorridorHTML("الخط المتوازي (مسار A ومسار B — سحب الكابلات والأعمال المدنية)")}
     </div>
   `;
 }
@@ -2802,14 +2502,7 @@ function renderWholeSiteSheet() {
     </div>
 
     <div class="print-section-block">
-      <h3>الدليل والمسار المتوازي (خط A وخط B مع خط متقطع بينهما)</h3>
-      <div class="legend">
-        <span><i class="dot c-pending"></i> لم يبدأ</span>
-        <span><i class="dot c-progress"></i> جاري العمل</span>
-        <span><i class="dot c-lab"></i> بانتظار التسليم للمختبر</span>
-        <span><i class="dot c-complete"></i> مكتمل</span>
-      </div>
-      ${buildParallelCorridorHTML("الخط المتوازي لكامل المسار (سحب الكهرباء والأعمال المدنية)")}
+      ${buildParallelCorridorHTML("الخط المتوازي (مسار A ومسار B — سحب الكابلات والأعمال المدنية)")}
     </div>
 
     <div class="print-section-block">
@@ -2884,8 +2577,7 @@ function renderWorkspace() {
       </div>
     `;
     const body = sub === "seq"
-      ? `<div class="legend"><span><i class="dot c-pending"></i> لم يبدأ</span><span><i class="dot c-progress"></i> جاري العمل</span><span><i class="dot c-lab"></i> بانتظار التسليم للمختبر</span><span><i class="dot c-complete"></i> مكتمل</span></div>` +
-        buildParallelCorridorHTML("الخط المتوازي (مسار A ومسار B مع خط متقطع بينهما — سحب الكهرباء والأعمال المدنية)") +
+      ? buildParallelCorridorHTML("الخط المتوازي (مسار A ومسار B — سحب الكابلات والأعمال المدنية)") +
         buildTrack("ترنشات الباور (أعمال مدنية: من 16B إلى 26B)", "power_civil") +
         buildTrack("سحب كابلات الباور (أعمال كهرباء: 15B→16B.. & 16A→25A)", "power_elec") +
         buildTrack("الجوينتات (16B → 26B)", "joints") +
