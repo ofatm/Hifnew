@@ -314,7 +314,101 @@
   .c-lab { background: #dbeafe; color: #1e40af; }
   .c-complete { background: #d1fae5; color: #065f46; }
 
-  .seq-block { margin-bottom: 14px; }
+  /* المسار المتوازي (خط A وخط B وبينهما خط متقطع) */
+  .parallel-corridor-wrap {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    background: #f8fafc;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .parallel-corridor-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .parallel-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    min-width: max-content;
+  }
+
+  .corridor-stage {
+    width: 176px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .rail-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+
+  .corridor-node {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fff;
+  }
+
+  .node-head {
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .node-line {
+    font-size: 10.5px;
+    padding: 2px 5px;
+    border-radius: 5px;
+    margin-top: 3px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #0f172a;
+  }
+
+  .dashed-bridge {
+    width: 0;
+    height: 22px;
+    border-left: 2.5px dashed #475569;
+    position: relative;
+  }
+
+  .dashed-bridge::after {
+    content: "⇅";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #f8fafc;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 0 3px;
+  }
+
+  .seq-block {
+    margin-bottom: 14px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
   .seq-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #1e293b; }
 
   .seq-track {
@@ -389,6 +483,7 @@
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: center; white-space: nowrap; }
   th { background: #f1f5f9; font-weight: 700; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
   .step-cell { font-weight: 700; user-select: none; }
   .step-date-tag { display: block; font-size: 10.5px; opacity: 0.85; margin-top: 2px; font-weight: 600; }
   .editable { cursor: pointer; }
@@ -400,6 +495,8 @@
     border-radius: 10px;
     padding: 12px;
     background: #fff;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .card-head {
@@ -476,6 +573,8 @@
     font-size: 14px;
     line-height: 1.8;
     margin-bottom: 14px;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .tomorrow-box {
@@ -487,6 +586,8 @@
     font-size: 14px;
     line-height: 1.8;
     margin-bottom: 14px;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .daily-editor {
@@ -520,6 +621,8 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .dev-banner {
@@ -574,6 +677,8 @@
     border-radius: 10px;
     padding: 12px;
     background: #f8fafc;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .ops-form {
@@ -609,9 +714,23 @@
     font-size: 13px;
   }
 
-  .full-site-print-sheet { display: none; }
+  .print-sheet {
+    display: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 
-  .chart-row { margin-bottom: 12px; }
+  .print-section-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 18px;
+  }
+
+  .chart-row {
+    margin-bottom: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 
   .chart-label {
     display: flex;
@@ -693,12 +812,17 @@
   }
 
   @media print {
-    .actions-row, .hub-grid, .sub-tabs, .quick-bar, .manage-bar, .mini-btn, .card-actions, .badges-row, .daily-editor-wrap, .daily-crew-panel, .ops-form, #workspaceBox { display: none !important; }
-    body.print-whole-site .full-site-print-sheet { display: block !important; }
-    body:not(.print-whole-site) #workspaceBox { display: block !important; }
-    .table-wrap { display: block !important; }
+    @page { size: auto; margin: 10mm; }
+    .actions-row, .hub-grid, .sub-tabs, .quick-bar, .manage-bar, .mini-btn, .card-actions, .badges-row, .daily-editor-wrap, .daily-crew-panel, .ops-form, #workspaceBox, #wholeSiteSheet, #dailyOnlySheet { display: none !important; }
+    body.print-whole-site #wholeSiteSheet { display: block !important; }
+    body.print-daily-only #dailyOnlySheet { display: block !important; }
+    body:not(.print-whole-site):not(.print-daily-only) #workspaceBox { display: block !important; }
+    .parallel-corridor-wrap, .seq-track { overflow: visible !important; flex-wrap: wrap !important; }
+    .corridor-stage { width: 155px; margin-bottom: 8px; }
+    .table-wrap { display: block !important; overflow: visible !important; }
     .cards-list { display: none !important; }
-    .seq-track { flex-wrap: wrap; overflow: visible; }
+    table { font-size: 10.5px; }
+    th, td { padding: 4px 5px; white-space: normal; }
     body { background: #fff; padding: 0; }
   }
 </style>
@@ -713,7 +837,8 @@
     <button id="logoutBtn" class="btn btn-red hidden" onclick="logout()">خروج</button>
     <button id="syncNowBtn" class="btn btn-blue hidden" onclick="pullFromCloud(true)">تحديث من السحابة</button>
     <button id="exportHtmlBtn" class="btn btn-green hidden" onclick="openExportModal()">تصدير نسخة TXT</button>
-    <button class="btn btn-blue" onclick="printWholeSite()">طباعة حالة الموقع ككل</button>
+    <button class="btn btn-purple" onclick="printDailyByDate()">طباعة تقرير اليوم (حسب التاريخ)</button>
+    <button class="btn btn-blue" onclick="printWholeSite()">طباعة التقرير العام</button>
     <button class="btn btn-slate" onclick="window.print()">طباعة القسم الحالي</button>
 
     <div class="dots-wrap">
@@ -730,7 +855,8 @@
 
 <div class="hub-grid" id="hubGrid"></div>
 <div class="box" id="workspaceBox"></div>
-<div class="box full-site-print-sheet" id="wholeSiteSheet"></div>
+<div class="box print-sheet" id="dailyOnlySheet"></div>
+<div class="box print-sheet" id="wholeSiteSheet"></div>
 
 <div id="toastBanner" class="toast-banner hidden"></div>
 
@@ -1355,7 +1481,7 @@ function renderHub() {
       id: "daily",
       title: "التقرير اليومي وخطة الغد",
       pct: overallPct,
-      desc: "التقرير اليومي + الفورمان والعمال + خطة الغد"
+      desc: "التقرير اليومي + الفورمان والعمال + خطة الغد + المسار المتوازي"
     },
     {
       id: "power_cat",
@@ -1600,6 +1726,103 @@ function applyQuick(secKey) {
   }
   saveDB(effDate, `تم التسجيل والحفظ للنطاق المحدد بتاريخ ${effDate}`);
   renderAll();
+}
+
+function summarizeItemStatus(arr) {
+  if (!arr || !arr.length) return { st: "pending", pct: 0 };
+  const st = itemOverall(arr);
+  const pct = Math.round((arr.filter(x => x.status === "complete").length / arr.length) * 100);
+  return { st, pct };
+}
+
+function findMatchingElecStatus(labelA, labelB) {
+  const elecMap = db.items.power_elec || {};
+  const candidates = [
+    `من ${labelA} إلى ${labelB}`,
+    `من ${labelB} إلى ${labelA}`
+  ];
+  for (const key of candidates) {
+    if (elecMap[key]) {
+      return summarizeItemStatus(elecMap[key]);
+    }
+  }
+  return null;
+}
+
+function findMatchingCivilStatus(labelA, labelB) {
+  const civilMap = db.items.power_civil || {};
+  const candidates = [
+    `من ${labelA} إلى ${labelB}`,
+    `من ${labelB} إلى ${labelA}`
+  ];
+  for (const key of candidates) {
+    if (civilMap[key]) {
+      return summarizeItemStatus(civilMap[key]);
+    }
+  }
+  return null;
+}
+
+/* خطان متوازيان (مسار A ومسار B) وبينهما خط متقطع يوضح السحب الكهربائي والأعمال المدنية */
+function buildParallelCorridorHTML(customTitle) {
+  const jointsList = getSectionItemsList("joints");
+  const points = jointsList.map(j => j.replace(/^J-/, "").trim()).filter(Boolean);
+
+  const pairs = [];
+  for (let i = 0; i < points.length - 1; i += 2) {
+    pairs.push({
+      first: points[i],
+      second: points[i + 1] || null
+    });
+  }
+
+  const stagesHtml = pairs.map((p, idx) => {
+    const firstIsA = p.first.endsWith("A");
+    const nodeA = firstIsA ? p.first : p.second;
+    const nodeB = firstIsA ? p.second : p.first;
+
+    const jointA = nodeA ? summarizeItemStatus(db.items.joints[`J-${nodeA}`]) : null;
+    const jointB = nodeB ? summarizeItemStatus(db.items.joints[`J-${nodeB}`]) : null;
+
+    const elecInfo = (nodeA && nodeB) ? findMatchingElecStatus(nodeA, nodeB) : null;
+    const civilInfo = (nodeA && nodeB) ? findMatchingCivilStatus(nodeA, nodeB) : null;
+
+    const cardA = nodeA ? `
+      <div class="corridor-node c-${jointA ? jointA.st : "pending"}">
+        <div class="node-head">مسار A — ${nodeA}</div>
+        <div class="node-line">جوينت: ${statusAr[jointA.st]} (${jointA.pct}%)</div>
+        ${elecInfo ? `<div class="node-line">سحب كهرباء: ${statusAr[elecInfo.st]} (${elecInfo.pct}%)</div>` : ""}
+      </div>
+    ` : `<div class="corridor-node c-pending"><div class="node-head">مسار A — غير متاح</div></div>`;
+
+    const cardB = nodeB ? `
+      <div class="corridor-node c-${jointB ? jointB.st : "pending"}">
+        <div class="node-head">مسار B — ${nodeB}</div>
+        <div class="node-line">جوينت: ${statusAr[jointB.st]} (${jointB.pct}%)</div>
+        ${civilInfo ? `<div class="node-line">أعمال مدنية: ${statusAr[civilInfo.st]} (${civilInfo.pct}%)</div>` : ""}
+      </div>
+    ` : `<div class="corridor-node c-pending"><div class="node-head">مسار B — نهاية المسار</div></div>`;
+
+    const arrowNext = idx < pairs.length - 1 ? `<div class="seq-arrow" style="align-self:center;">←</div>` : "";
+
+    return `
+      <div class="corridor-stage">
+        <span class="rail-badge">خط A</span>
+        ${cardA}
+        <div class="dashed-bridge" title="ربط متوازي بين خط A وخط B"></div>
+        ${cardB}
+        <span class="rail-badge">خط B</span>
+      </div>
+      ${arrowNext}
+    `;
+  }).join("");
+
+  return `
+    <div class="parallel-corridor-wrap">
+      <div class="parallel-corridor-title">${customTitle || "المسار المتوازي (خط A وخط B مع خط متقطع بينهما — سحب كهرباء وأعمال مدنية)"}</div>
+      <div class="parallel-grid">${stagesHtml}</div>
+    </div>
+  `;
 }
 
 function buildTrack(title, secKey) {
@@ -1992,7 +2215,10 @@ function buildDailyHTML() {
         <label style="font-weight:700;margin-left:8px;">تاريخ التقرير:</label>
         <input type="date" id="dailyDateInput" value="${selectedReportDate}" onchange="selectedReportDate = this.value || getTodayISO(); renderAll();">
       </div>
-      <button class="mini-btn" onclick="dailyUnlocked=false; renderWorkspace();">إخفاء الداتا</button>
+      <div class="actions-row">
+        <button class="btn btn-purple" onclick="printDailyByDate()">طباعة تقرير هذا التاريخ</button>
+        <button class="mini-btn" onclick="dailyUnlocked=false; renderWorkspace();">إخفاء الداتا</button>
+      </div>
     </div>
 
     ${buildDailyCrewsBox(canEdit)}
@@ -2002,6 +2228,15 @@ function buildDailyHTML() {
 
     <h3>🔮 خطة الغد المقترحة (بناءً على البنود قيد المراجعة والجاري تنفيذها)</h3>
     <div class="tomorrow-box">${currentTomorrow}</div>
+
+    <div class="legend">
+      <span><i class="dot c-pending"></i> لم يبدأ</span>
+      <span><i class="dot c-progress"></i> جاري العمل</span>
+      <span><i class="dot c-lab"></i> بانتظار التسليم للمختبر</span>
+      <span><i class="dot c-complete"></i> مكتمل</span>
+    </div>
+    ${buildParallelCorridorHTML("الخط المتوازي (مسار A ومسار B مع خط متقطع بينهما — سحب الكهرباء والأعمال المدنية)")}
+
     ${editorBlock}
   `;
 }
@@ -2490,6 +2725,54 @@ function buildOpsHTML() {
   return `<h2>توزيع الفرق على المواقع</h2>${tabs}${form}<div class="ops-grid">${list}</div>`;
 }
 
+function renderDailyByDateSheet() {
+  const authorName = db.settings?.dailyAuthor || "م. عبدالرحمن";
+  const dailyText = Object.prototype.hasOwnProperty.call(db.customDaily, selectedReportDate)
+    ? db.customDaily[selectedReportDate]
+    : generateAutoDailyLines(selectedReportDate);
+
+  const tomorrowText = Object.prototype.hasOwnProperty.call(db.customTomorrow, selectedReportDate)
+    ? db.customTomorrow[selectedReportDate]
+    : generatePredictiveTomorrowLines(selectedReportDate);
+
+  const crewLines = generateCrewsSummaryLines();
+  const crewBlock = crewLines.length
+    ? `<div class="print-section-block"><h3>العمال والفورمان</h3><div class="daily-text-box">${crewLines.join("\n")}</div></div>`
+    : "";
+
+  document.getElementById("dailyOnlySheet").innerHTML = `
+    <div class="overall-banner">
+      <div>
+        <div style="font-size:13px;opacity:0.85;">تقرير اليوم حسب التاريخ — ${db.settings?.projectName || "مشروع هيف - المطار"}</div>
+        <div style="font-size:24px;font-weight:800;">تاريخ التقرير: ${selectedReportDate}</div>
+      </div>
+      <div style="font-size:13px;font-weight:700;">مُعد التقرير: ${authorName}</div>
+    </div>
+
+    <div class="print-section-block">
+      <h3>التقرير اليومي (${selectedReportDate})</h3>
+      <div class="daily-text-box">${dailyText}</div>
+    </div>
+
+    <div class="print-section-block">
+      <h3>خطة الغد المقترحة</h3>
+      <div class="tomorrow-box">${tomorrowText}</div>
+    </div>
+
+    ${crewBlock}
+
+    <div class="print-section-block">
+      <div class="legend">
+        <span><i class="dot c-pending"></i> لم يبدأ</span>
+        <span><i class="dot c-progress"></i> جاري العمل</span>
+        <span><i class="dot c-lab"></i> بانتظار التسليم للمختبر</span>
+        <span><i class="dot c-complete"></i> مكتمل</span>
+      </div>
+      ${buildParallelCorridorHTML("الخط المتوازي (مسار A ومسار B مع خط متقطع بينهما — سحب الكهرباء والأعمال المدنية)")}
+    </div>
+  `;
+}
+
 function renderWholeSiteSheet() {
   const overallPct = calcPercent(Object.keys(sectionsMeta));
   const authorName = db.settings?.dailyAuthor || "م. عبدالرحمن";
@@ -2504,51 +2787,57 @@ function renderWholeSiteSheet() {
     `;
   }).join("");
 
-  const dailyText = Object.prototype.hasOwnProperty.call(db.customDaily, selectedReportDate)
-    ? db.customDaily[selectedReportDate]
-    : generateAutoDailyLines(selectedReportDate);
-
-  const tomorrowText = Object.prototype.hasOwnProperty.call(db.customTomorrow, selectedReportDate)
-    ? db.customTomorrow[selectedReportDate]
-    : generatePredictiveTomorrowLines(selectedReportDate);
-
   document.getElementById("wholeSiteSheet").innerHTML = `
     <div class="overall-banner">
       <div>
-        <div style="font-size:13px;opacity:0.85;">حالة الموقع ككل — ${db.settings?.projectName || "مشروع هيف - المطار"}</div>
+        <div style="font-size:13px;opacity:0.85;">التقرير العام للموقع — ${db.settings?.projectName || "مشروع هيف - المطار"}</div>
         <div style="font-size:28px;font-weight:800;">${overallPct}%</div>
       </div>
-      <div style="font-size:13px;font-weight:700;">التاريخ: ${selectedReportDate} • إعداد: ${authorName}</div>
+      <div style="font-size:13px;font-weight:700;">التاريخ المرجعي: ${selectedReportDate} • إعداد: ${authorName}</div>
     </div>
 
-    <h3>مخطط نسب الإنجاز حسب الأقسام</h3>
-    ${bars}
-
-    <h3 style="margin-top:20px;">الرسوم التسلسلية لكامل الموقع</h3>
-    <div class="legend">
-      <span><i class="dot c-pending"></i> لم يبدأ</span>
-      <span><i class="dot c-progress"></i> جاري العمل</span>
-      <span><i class="dot c-lab"></i> بانتظار التسليم للمختبر</span>
-      <span><i class="dot c-complete"></i> مكتمل</span>
+    <div class="print-section-block">
+      <h3>مخطط نسب الإنجاز حسب الأقسام</h3>
+      ${bars}
     </div>
-    ${buildTrack("ترنشات الباور (أعمال مدنية: 16B → 26B)", "power_civil")}
-    ${buildTrack("سحب كابلات الباور (أعمال كهرباء: 15B→16B.. & 16A→25A)", "power_elec")}
-    ${buildTrack("الجوينتات (16B → 26B)", "joints")}
-    ${buildTrack("اللينك بوكسات (16B → 26B)", "linkboxes")}
-    ${buildTrack("ترنش الفايبر (سحب الفايبر)", "fiber_trench")}
-    ${buildTrack("المناهل / الهاندول", "manholes")}
-    ${buildTrack("قواعد CDB المحددة", "cdb")}
 
-    <h3 style="margin-top:20px;">التقرير اليومي (${selectedReportDate})</h3>
-    <div class="daily-text-box">${dailyText}</div>
+    <div class="print-section-block">
+      <h3>الدليل والمسار المتوازي (خط A وخط B مع خط متقطع بينهما)</h3>
+      <div class="legend">
+        <span><i class="dot c-pending"></i> لم يبدأ</span>
+        <span><i class="dot c-progress"></i> جاري العمل</span>
+        <span><i class="dot c-lab"></i> بانتظار التسليم للمختبر</span>
+        <span><i class="dot c-complete"></i> مكتمل</span>
+      </div>
+      ${buildParallelCorridorHTML("الخط المتوازي لكامل المسار (سحب الكهرباء والأعمال المدنية)")}
+    </div>
 
-    <h3 style="margin-top:16px;">خطة الغد المقترحة</h3>
-    <div class="tomorrow-box">${tomorrowText}</div>
+    <div class="print-section-block">
+      <h3>المسارات التفصيلية للأقسام</h3>
+      ${buildTrack("ترنشات الباور (أعمال مدنية: 16B → 26B)", "power_civil")}
+      ${buildTrack("سحب كابلات الباور (أعمال كهرباء: 15B→16B.. & 16A→25A)", "power_elec")}
+      ${buildTrack("الجوينتات (16B → 26B)", "joints")}
+      ${buildTrack("اللينك بوكسات (16B → 26B)", "linkboxes")}
+      ${buildTrack("ترنش الفايبر (سحب الفايبر)", "fiber_trench")}
+      ${buildTrack("المناهل / الهاندول", "manholes")}
+      ${buildTrack("قواعد CDB المحددة", "cdb")}
+    </div>
   `;
+}
+
+function printDailyByDate() {
+  renderDailyByDateSheet();
+  document.body.classList.remove("print-whole-site");
+  document.body.classList.add("print-daily-only");
+  window.print();
+  setTimeout(() => {
+    document.body.classList.remove("print-daily-only");
+  }, 500);
 }
 
 function printWholeSite() {
   renderWholeSiteSheet();
+  document.body.classList.remove("print-daily-only");
   document.body.classList.add("print-whole-site");
   window.print();
   setTimeout(() => {
@@ -2596,6 +2885,7 @@ function renderWorkspace() {
     `;
     const body = sub === "seq"
       ? `<div class="legend"><span><i class="dot c-pending"></i> لم يبدأ</span><span><i class="dot c-progress"></i> جاري العمل</span><span><i class="dot c-lab"></i> بانتظار التسليم للمختبر</span><span><i class="dot c-complete"></i> مكتمل</span></div>` +
+        buildParallelCorridorHTML("الخط المتوازي (مسار A ومسار B مع خط متقطع بينهما — سحب الكهرباء والأعمال المدنية)") +
         buildTrack("ترنشات الباور (أعمال مدنية: من 16B إلى 26B)", "power_civil") +
         buildTrack("سحب كابلات الباور (أعمال كهرباء: 15B→16B.. & 16A→25A)", "power_elec") +
         buildTrack("الجوينتات (16B → 26B)", "joints") +
@@ -2645,6 +2935,7 @@ function renderWorkspace() {
 function renderAll() {
   renderHub();
   renderWorkspace();
+  renderDailyByDateSheet();
   renderWholeSiteSheet();
 }
 
