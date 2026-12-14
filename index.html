@@ -250,27 +250,45 @@
     overflow-x: auto;
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px;
+    padding: 14px;
     background: #f8fafc;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
-  .dedicated-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 12px 14px;
-    background: #f8fafc;
+
+  /* مفاتيح منفصلة لكل بند على حدة */
+  .separate-legends-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .legend-track-box {
     border: 1px solid var(--border);
     border-radius: 10px;
-    font-size: 14px;
-    font-weight: 800;
-    margin-bottom: 18px;
+    padding: 12px 14px;
+    background: #f8fafc;
   }
-  .dedicated-legend span {
+  .legend-track-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--ink);
+    margin: 0 0 8px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 5px;
+  }
+  .legend-track-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .legend-track-items span {
     display: inline-flex;
     align-items: center;
     gap: 8px;
   }
+
   .items-breakdown-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -295,24 +313,24 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    padding: 6px 8px;
+    padding: 7px 10px;
     border-radius: 7px;
     background: #f8fafc;
     margin-bottom: 6px;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
   }
 
   .seq-block { margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
-  .seq-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #1e293b; }
+  .seq-title { font-size: 14px; font-weight: 800; margin-bottom: 6px; color: #1e293b; }
   .seq-track { display: flex; align-items: center; overflow-x: auto; padding: 6px 2px; gap: 6px; }
   .seq-node {
-    min-width: 130px;
+    min-width: 135px;
     border: 2px solid var(--border);
     border-radius: 10px;
     padding: 8px;
     text-align: center;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
     flex-shrink: 0;
   }
@@ -370,7 +388,7 @@
     page-break-inside: avoid;
   }
   .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-  .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
   .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
   .mini-btn {
     border: 1px solid var(--border);
@@ -515,11 +533,35 @@
     font-size: 13px;
   }
 
-  .print-sheet { display: none; break-inside: avoid; page-break-inside: avoid; }
-  .print-section-block { break-inside: avoid; page-break-inside: avoid; margin-bottom: 18px; }
+  /* صفحات التقرير العام: كل بند في صفحة مستقلة واضحة */
+  .print-sheet { display: none; }
+  .general-item-page {
+    page-break-before: always;
+    break-before: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    padding-top: 6px;
+  }
+  .general-item-page.first-page {
+    page-break-before: auto;
+    break-before: auto;
+  }
+  .general-page-heading {
+    font-size: 20px;
+    font-weight: 900;
+    color: #0f172a;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 8px;
+    margin: 0 0 14px;
+  }
+  .general-items-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
   .chart-row { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
-  .chart-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-  .chart-track { width: 100%; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .chart-label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+  .chart-track { width: 100%; height: 15px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
   .chart-fill { height: 100%; background: linear-gradient(90deg, var(--sacc-orange), var(--sacc-green)); }
 
   .hidden { display: none !important; }
@@ -558,18 +600,36 @@
   }
 
   @media print {
-    @page { size: auto; margin: 10mm; }
+    @page { size: A4 portrait; margin: 10mm; }
+    html, body {
+      width: 100%;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      overflow: visible !important;
+    }
     .actions-row, .hub-grid, .sub-tabs, .quick-bar, .manage-bar, .mini-btn, .card-actions, .badges-row, .daily-editor-wrap, .daily-crew-panel, .ops-form, #workspaceBox, #wholeSiteSheet, #dailyOnlySheet { display: none !important; }
-    body.print-whole-site #wholeSiteSheet { display: block !important; }
-    body.print-daily-only #dailyOnlySheet { display: block !important; }
-    body:not(.print-whole-site):not(.print-daily-only) #workspaceBox { display: block !important; }
-    .dedicated-svg-wrap, .seq-track { overflow: visible !important; }
-    .dedicated-svg-wrap svg { max-width: 100% !important; height: auto !important; }
+    body.print-whole-site #wholeSiteSheet { display: block !important; border: none !important; padding: 0 !important; }
+    body.print-daily-only #dailyOnlySheet { display: block !important; border: none !important; padding: 0 !important; }
+    body:not(.print-whole-site):not(.print-daily-only) #workspaceBox { display: block !important; border: none !important; padding: 0 !important; }
+
+    /* منع التصغير أو الاقتطاع في الطباعة */
+    .dedicated-svg-wrap {
+      overflow: visible !important;
+      padding: 6px !important;
+      background: #ffffff !important;
+    }
+    .dedicated-svg-wrap svg {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      display: block !important;
+    }
+    .seq-track { overflow: visible !important; flex-wrap: wrap !important; }
     .table-wrap { display: block !important; overflow: visible !important; }
     .cards-list { display: none !important; }
-    table { font-size: 10.5px; }
-    th, td { padding: 4px 5px; white-space: normal; }
-    body { background: #fff; padding: 0; }
+    table { font-size: 11px; }
+    th, td { padding: 5px; white-space: normal; }
   }
 </style>
 </head>
@@ -1483,7 +1543,6 @@ function applyQuick(secKey) {
   renderAll();
 }
 
-/* صفحة مستقلة للخطوط الثلاثة بحجم خط كبير وواضح + عرض جميع البنود تحتها */
 function getJointStateInfo(jointCode) {
   const arr = db?.items?.joints?.[`J-${jointCode}`];
   const st = itemOverall(arr);
@@ -1515,46 +1574,78 @@ function getFiberSegStyle(segLabel) {
   return { stroke: "#64748b", dash: "5,5", text: "لم يبدأ" };
 }
 
+function buildSeparateLegendsHTML() {
+  return `
+    <div class="separate-legends-grid">
+      <div class="legend-track-box">
+        <div class="legend-track-title">مفتاح الرسم: الأعمال المدنية (والجوينتات)</div>
+        <div class="legend-track-items">
+          <span><svg width="34" height="12"><line x1="0" y1="6" x2="34" y2="6" stroke="#059669" stroke-width="4.5"/></svg> أخضر متصل: مكتمل</span>
+          <span><svg width="34" height="12"><line x1="0" y1="6" x2="34" y2="6" stroke="#d97706" stroke-width="4.5" stroke-dasharray="6,4"/></svg> برتقالي متقطع: جاري العمل</span>
+          <span><svg width="34" height="12"><line x1="0" y1="6" x2="34" y2="6" stroke="#0284c7" stroke-width="4.5" stroke-dasharray="2,5"/></svg> أزرق منقط: بانتظار التسليم للمختبر</span>
+          <span><svg width="34" height="12"><line x1="0" y1="6" x2="34" y2="6" stroke="#64748b" stroke-width="3.5" stroke-dasharray="5,5"/></svg> رمادي متقطع: لم يبدأ</span>
+        </div>
+      </div>
+
+      <div class="legend-track-box">
+        <div class="legend-track-title">مفتاح الرسم: سحب الباور</div>
+        <div class="legend-track-items">
+          <span><svg width="34" height="12"><line x1="0" y1="6" x2="34" y2="6" stroke="#059669" stroke-width="4.5"/></svg> أخضر متصل: سحب الكابلات مكتمل</span>
+          <span><svg width="34" height="12"><line x1="0" y1="6" x2="34" y2="6" stroke="#d97706" stroke-width="4.5" stroke-dasharray="6,4"/></svg> برتقالي متقطع: جاري سحب الكابلات</span>
+          <span><svg width="34" height="12"><line x1="0" y1="6" x2="34" y2="6" stroke="#64748b" stroke-width="3.5" stroke-dasharray="5,5"/></svg> رمادي متقطع: لم يبدأ</span>
+        </div>
+      </div>
+
+      <div class="legend-track-box">
+        <div class="legend-track-title">مفتاح الرسم: سحب الفايبر</div>
+        <div class="legend-track-items">
+          <span><svg width="34" height="12"><line x1="0" y1="6" x2="34" y2="6" stroke="#059669" stroke-width="4.5"/></svg> أخضر متصل: سحب الفايبر مكتمل</span>
+          <span><svg width="34" height="12"><line x1="0" y1="6" x2="34" y2="6" stroke="#7c3aed" stroke-width="4.5" stroke-dasharray="6,4"/></svg> بنفسجي متقطع: جاري سحب الفايبر</span>
+          <span><svg width="34" height="12"><line x1="0" y1="6" x2="34" y2="6" stroke="#64748b" stroke-width="3.5" stroke-dasharray="5,5"/></svg> رمادي متقطع: لم يبدأ</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function buildDedicatedLinesPageHTML() {
   const seqPts = ORDERED_JOINTS_SEQ.slice();
   const elecItems = getSectionItemsList("power_elec");
   const fiberItems = getSectionItemsList("fiber_trench");
 
-  const colGap = 112;
-  const startX = 165;
-  const yCivilJoints = 65;
-  const yElec = 155;
-  const yFiber = 245;
+  const colGap = 115;
+  const startX = 185;
+  const yCivilJoints = 70;
+  const yElec = 175;
+  const yFiber = 275;
 
   const maxNodesCount = Math.max(seqPts.length, elecItems.length + 1, fiberItems.length + 1);
-  const svgWidth = Math.max(920, startX * 2 + (maxNodesCount - 1) * colGap);
+  const svgWidth = Math.max(960, startX * 2 + (maxNodesCount - 1) * colGap);
 
   let svgContent = `
-    <text x="14" y="${yCivilJoints - 8}" font-size="14" font-weight="900" fill="#0f172a">1) الباور مدني + الجوينتات</text>
-    <text x="14" y="${yElec - 8}" font-size="14" font-weight="900" fill="#0f172a">2) سحب كابلات الباور</text>
-    <text x="14" y="${yFiber - 8}" font-size="14" font-weight="900" fill="#0f172a">3) سحب كابلات الفايبر</text>
+    <text x="14" y="${yCivilJoints + 4}" font-size="14.5" font-weight="900" fill="#0f172a">1) الباور مدني + الجوينتات</text>
+    <text x="14" y="${yElec + 4}" font-size="14.5" font-weight="900" fill="#0f172a">2) سحب كابلات الباور</text>
+    <text x="14" y="${yFiber + 4}" font-size="14.5" font-weight="900" fill="#0f172a">3) سحب كابلات الفايبر</text>
   `;
 
-  // 1) خط الباور (أعمال مدنية) مع حالة الجوينتات على نفس الخط
   for (let i = 0; i < seqPts.length - 1; i++) {
     const x1 = startX + i * colGap;
     const x2 = startX + (i + 1) * colGap;
     const segKey = `من ${seqPts[i]} إلى ${seqPts[i + 1]}`;
     const st = getCivilSegStyle(segKey);
-    svgContent += `<line x1="${x1}" y1="${yCivilJoints}" x2="${x2}" y2="${yCivilJoints}" stroke="${st.stroke}" stroke-width="4.5" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""}/>`;
+    svgContent += `<line x1="${x1}" y1="${yCivilJoints}" x2="${x2}" y2="${yCivilJoints}" stroke="${st.stroke}" stroke-width="5" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""}/>`;
   }
   seqPts.forEach((pt, i) => {
     const x = startX + i * colGap;
     const jInfo = getJointStateInfo(pt);
     const jColor = jInfo.st === "complete" ? "#059669" : (jInfo.st === "progress" || jInfo.st === "lab" ? "#d97706" : "#0f172a");
     svgContent += `
-      <circle cx="${x}" cy="${yCivilJoints}" r="6" fill="${jColor}" stroke="#0f172a" stroke-width="1.5"/>
-      <text x="${x}" y="${yCivilJoints - 14}" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">${pt}</text>
-      <text x="${x}" y="${yCivilJoints + 22}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${jColor}">J:${jInfo.label}</text>
+      <circle cx="${x}" cy="${yCivilJoints}" r="6.5" fill="${jColor}" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="${x}" y="${yCivilJoints - 15}" text-anchor="middle" font-size="13.5" font-weight="900" fill="#0f172a">${pt}</text>
+      <text x="${x}" y="${yCivilJoints + 24}" text-anchor="middle" font-size="12" font-weight="800" fill="${jColor}">J:${jInfo.label}</text>
     `;
   });
 
-  // 2) خط أعمال سحب الكابلات
   for (let i = 0; i < elecItems.length; i++) {
     const x1 = startX + i * colGap;
     const x2 = startX + (i + 1) * colGap;
@@ -1562,16 +1653,15 @@ function buildDedicatedLinesPageHTML() {
     const st = getElecSegStyle(segKey);
     const shortSeg = segKey.replace(/^من\s+|\s+إلى\s+/g, "→");
     svgContent += `
-      <line x1="${x1}" y1="${yElec}" x2="${x2}" y2="${yElec}" stroke="${st.stroke}" stroke-width="4.5" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""}/>
-      <text x="${(x1 + x2) / 2}" y="${yElec - 10}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${st.stroke}">${shortSeg}</text>
+      <line x1="${x1}" y1="${yElec}" x2="${x2}" y2="${yElec}" stroke="${st.stroke}" stroke-width="5" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""}/>
+      <text x="${(x1 + x2) / 2}" y="${yElec - 12}" text-anchor="middle" font-size="12" font-weight="800" fill="${st.stroke}">${shortSeg}</text>
     `;
   }
   for (let i = 0; i <= elecItems.length; i++) {
     const x = startX + i * colGap;
-    svgContent += `<circle cx="${x}" cy="${yElec}" r="5" fill="#0f172a"/>`;
+    svgContent += `<circle cx="${x}" cy="${yElec}" r="5.5" fill="#0f172a"/>`;
   }
 
-  // 3) خط أعمال سحب الفايبر
   for (let i = 0; i < fiberItems.length; i++) {
     const x1 = startX + i * colGap;
     const x2 = startX + (i + 1) * colGap;
@@ -1579,26 +1669,15 @@ function buildDedicatedLinesPageHTML() {
     const st = getFiberSegStyle(segKey);
     const shortFiber = segKey.replace(/^من\s+|\s+إلى\s+/g, "→");
     svgContent += `
-      <line x1="${x1}" y1="${yFiber}" x2="${x2}" y2="${yFiber}" stroke="${st.stroke}" stroke-width="4.5" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""}/>
-      <text x="${(x1 + x2) / 2}" y="${yFiber - 10}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${st.stroke}">${shortFiber}</text>
+      <line x1="${x1}" y1="${yFiber}" x2="${x2}" y2="${yFiber}" stroke="${st.stroke}" stroke-width="5" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""}/>
+      <text x="${(x1 + x2) / 2}" y="${yFiber - 12}" text-anchor="middle" font-size="12" font-weight="800" fill="${st.stroke}">${shortFiber}</text>
     `;
   }
   for (let i = 0; i <= fiberItems.length; i++) {
     const x = startX + i * colGap;
-    svgContent += `<circle cx="${x}" cy="${yFiber}" r="5" fill="#0f172a"/>`;
+    svgContent += `<circle cx="${x}" cy="${yFiber}" r="5.5" fill="#0f172a"/>`;
   }
 
-  const legendHtml = `
-    <div class="dedicated-legend">
-      <span><svg width="32" height="12"><line x1="0" y1="6" x2="32" y2="6" stroke="#059669" stroke-width="4.5"/></svg> أخضر متصل: مكتمل</span>
-      <span><svg width="32" height="12"><line x1="0" y1="6" x2="32" y2="6" stroke="#d97706" stroke-width="4.5" stroke-dasharray="6,4"/></svg> برتقالي متقطع: جاري العمل / السحب</span>
-      <span><svg width="32" height="12"><line x1="0" y1="6" x2="32" y2="6" stroke="#0284c7" stroke-width="4.5" stroke-dasharray="2,5"/></svg> أزرق منقط: بانتظار المختبر</span>
-      <span><svg width="32" height="12"><line x1="0" y1="6" x2="32" y2="6" stroke="#7c3aed" stroke-width="4.5" stroke-dasharray="6,4"/></svg> بنفسجي متقطع: جاري سحب الفايبر</span>
-      <span><svg width="32" height="12"><line x1="0" y1="6" x2="32" y2="6" stroke="#64748b" stroke-width="3.5" stroke-dasharray="5,5"/></svg> رمادي متقطع: لم يبدأ</span>
-    </div>
-  `;
-
-  // عرض جميع البنود بوضوح تحت الخطوط
   const civilRows = getSectionItemsList("power_civil").map(item => {
     const st = itemOverall(db.items.power_civil[item]);
     return `<div class="breakdown-row"><span>${item}</span><span class="badge c-${st}">${statusAr[st]}</span></div>`;
@@ -1623,16 +1702,16 @@ function buildDedicatedLinesPageHTML() {
     <div class="dedicated-lines-page">
       <div class="dedicated-page-header">
         <h2 class="dedicated-page-title">صفحة خطوط المتابعة والبنود التفصيلية</h2>
-        <span style="font-size:13.5px;font-weight:800;color:#475569;">التاريخ المرجعي: ${selectedReportDate}</span>
+        <span style="font-size:14px;font-weight:800;color:#475569;">التاريخ المرجعي: ${selectedReportDate}</span>
       </div>
 
       <div class="dedicated-svg-wrap">
-        <svg width="${svgWidth}" height="295" viewBox="0 0 ${svgWidth} 295" xmlns="http://www.w3.org/2000/svg">
+        <svg width="${svgWidth}" height="325" viewBox="0 0 ${svgWidth} 325" xmlns="http://www.w3.org/2000/svg">
           ${svgContent}
         </svg>
       </div>
 
-      ${legendHtml}
+      ${buildSeparateLegendsHTML()}
 
       <h3 style="font-size:18px;font-weight:900;margin-bottom:12px;">جميع البنود وحالتها الفعلية تحت الخطوط:</h3>
       <div class="items-breakdown-grid">
@@ -2562,7 +2641,7 @@ function renderDailyByDateSheet() {
 
   const crewLines = generateCrewsSummaryLines();
   const crewBlock = crewLines.length
-    ? `<div class="print-section-block"><h3>العمال والفورمان</h3><div class="daily-text-box">${crewLines.join("\n")}</div></div>`
+    ? `<div class="general-item-page"><h3>العمال والفورمان</h3><div class="daily-text-box">${crewLines.join("\n")}</div></div>`
     : "";
 
   document.getElementById("dailyOnlySheet").innerHTML = `
@@ -2574,12 +2653,12 @@ function renderDailyByDateSheet() {
       <div style="font-size:13px;font-weight:700;">مُعد التقرير: ${authorName}</div>
     </div>
 
-    <div class="print-section-block">
+    <div class="general-item-page first-page">
       <h3>التقرير اليومي (${selectedReportDate})</h3>
       <div class="daily-text-box">${dailyText}</div>
     </div>
 
-    <div class="print-section-block">
+    <div class="general-item-page">
       <h3>خطة الغد المقترحة</h3>
       <div class="tomorrow-box">${tomorrowText}</div>
     </div>
@@ -2588,6 +2667,7 @@ function renderDailyByDateSheet() {
   `;
 }
 
+/* طباعة التقرير العام: كل بند في صفحة مستقلة واضحة ومقروءة */
 function renderWholeSiteSheet() {
   const overallPct = calcPercent(Object.keys(sectionsMeta));
   const authorName = db.settings?.dailyAuthor || "م. عبدالرحمن";
@@ -2602,30 +2682,42 @@ function renderWholeSiteSheet() {
     `;
   }).join("");
 
-  document.getElementById("wholeSiteSheet").innerHTML = `
-    <div class="overall-banner">
-      <div>
-        <div style="font-size:13px;opacity:0.85;">التقرير العام للموقع — ${db.settings?.projectName || "مشروع هيف - المطار"}</div>
-        <div style="font-size:28px;font-weight:800;">${overallPct}%</div>
-      </div>
-      <div style="font-size:13px;font-weight:700;">التاريخ المرجعي: ${selectedReportDate} • إعداد: ${authorName}</div>
-    </div>
+  const perSectionPages = Object.entries(sectionsMeta).map(([secKey, meta]) => {
+    const secPct = calcPercent([secKey]);
+    const itemsRows = getSectionItemsList(secKey).map(item => {
+      const arr = db.items[secKey][item];
+      const st = itemOverall(arr);
+      const pct = Math.round((arr.filter(x => x.status === "complete").length / arr.length) * 100);
+      return `
+        <div class="breakdown-row">
+          <span><strong>${item}</strong> (${pct}%)</span>
+          <span class="badge c-${st}">${statusAr[st]}</span>
+        </div>
+      `;
+    }).join("");
 
-    <div class="print-section-block">
-      <h3>مخطط نسب الإنجاز حسب الأقسام</h3>
+    return `
+      <div class="general-item-page">
+        <h3 class="general-page-heading">${meta.title} — نسبة الإنجاز: ${secPct}%</h3>
+        ${buildTrack(meta.title, secKey)}
+        <div class="general-items-list">${itemsRows}</div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("wholeSiteSheet").innerHTML = `
+    <div class="general-item-page first-page">
+      <div class="overall-banner">
+        <div>
+          <div style="font-size:13px;opacity:0.85;">التقرير العام للموقع — ${db.settings?.projectName || "مشروع هيف - المطار"}</div>
+          <div style="font-size:28px;font-weight:800;">${overallPct}%</div>
+        </div>
+        <div style="font-size:13px;font-weight:700;">التاريخ المرجعي: ${selectedReportDate} • إعداد: ${authorName}</div>
+      </div>
+      <h3 class="general-page-heading">مخطط نسب الإنجاز حسب الأقسام</h3>
       ${bars}
     </div>
-
-    <div class="print-section-block">
-      <h3>المسارات التفصيلية للأقسام</h3>
-      ${buildTrack("ترنشات الباور (أعمال مدنية: 16B → 26B)", "power_civil")}
-      ${buildTrack("سحب كابلات الباور (أعمال كهرباء: 15B→16B.. & 16A→25A)", "power_elec")}
-      ${buildTrack("الجوينتات (16B → 26B)", "joints")}
-      ${buildTrack("اللينك بوكسات (16B → 26B)", "linkboxes")}
-      ${buildTrack("ترنش الفايبر (سحب الفايبر)", "fiber_trench")}
-      ${buildTrack("المناهل / الهاندول", "manholes")}
-      ${buildTrack("قواعد CDB المحددة", "cdb")}
-    </div>
+    ${perSectionPages}
   `;
 }
 
